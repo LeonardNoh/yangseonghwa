@@ -48,6 +48,10 @@ Codex에서는 `$`를 입력해 yangseonghwa 스킬을 고르거나, 특정건�
 
 OpenAI 문서에 따르면 ChatGPT 데스크톱 앱은 Codex와 같은 플러그인 마켓플레이스를 읽습니다. 위 Codex 명령으로 마켓플레이스를 추가한 뒤 앱을 다시 시작하고, Plugins Directory에서 `yangseonghwa`를 골라 `yangseonghwa`을 설치합니다. 채팅에서 `@`를 입력해 스킬을 고를 수 있습니다. (이 경로는 문서로만 확인했고 직접 시험하지는 않았습니다.)
 
+### ChatGPT 워크스페이스(Business·Enterprise·Edu)
+
+관리자가 Admin → Plugins → Add → Import marketplace에서 `https://github.com/LeonardNoh/yangseonghwa`를 가져옵니다(경로·브랜치 비움). OpenAI 문서상 `.agents/plugins/marketplace.json`, `.claude-plugin/marketplace.json`을 읽고 하루 한 번 동기화하며 "Sync now"로 즉시 맞출 수 있습니다. 관리자가 설치 정책(Installed/Available)을 정하면 멤버가 Plugins에서 설치합니다. main 브랜치만 읽으므로 릴리스된 버전만 보입니다. (문서로만 확인, 미시험)
+
 ### ChatGPT 웹·모바일
 
 일반 계정에서 웹이나 모바일로 GitHub 플러그인을 바로 설치하는 방법은 확인되지 않았습니다. 기업(Enterprise) 관리자는 Admin > Plugins에서 GitHub 저장소를 가져올 수 있다고 문서에 나와 있습니다.

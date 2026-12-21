@@ -66,8 +66,13 @@ GitHub 주소로 추가가 안 되면 파일을 받아 올립니다. 이 방법�
 
 ### 1-3. ChatGPT에 올리기
 
-- **회사 계정(Business·Enterprise·Edu)**: 왼쪽 **플러그인(Plugins) → 스킬(Skills) → 만들기(Create) → 내 컴퓨터에서 올리기**로 같은 zip을 올립니다. 워크스페이스 관리자가 스킬을 켜 두어야 합니다. 대화할 때 **Thinking(생각하기) 모델**을 고르세요. 빠른 모델은 도우미의 계산 프로그램을 돌리지 못할 수 있습니다.
-- **개인 계정(Plus·Pro 등)**: 2026년 12월 기준 개인 계정은 스킬을 올릴 수 없습니다. 대신 ChatGPT의 **프로젝트 기능**으로 도우미 전용 공간을 하나 만들어 씁니다.
+- **회사 계정(Business·Enterprise·Edu)**: Claude처럼 **GitHub 저장소로 등록**할 수 있습니다. 다만 워크스페이스 **관리자만** 할 수 있습니다.
+  1. 관리자가 **관리자 설정(Admin) → 플러그인(Plugins) → 추가(Add) → 마켓플레이스 가져오기(Import marketplace)**를 누릅니다.
+  2. 저장소 주소에 `https://github.com/LeonardNoh/yangseonghwa` 를 넣고, 경로와 브랜치는 비워 둔 채 가져옵니다. GitHub 연결을 물으면 허용합니다.
+  3. 관리자가 `yangseonghwa`를 "설치됨(Installed)"이나 "사용 가능(Available)"으로 정해 두면, 직원은 왼쪽 **플러그인**에서 설치해 씁니다. 저장소가 바뀌면 하루에 한 번 자동으로 맞춰집니다(관리자 화면의 "지금 동기화"로 바로 맞출 수도 있습니다).
+  - 관리자 권한이 없으면 각자 **플러그인(Plugins) → 스킬(Skills) → 만들기(Create) → 내 컴퓨터에서 올리기**로 [도우미 파일](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip)을 올려도 됩니다. 워크스페이스 관리자가 스킬을 켜 두어야 합니다.
+  - 대화할 때 **Thinking(생각하기) 모델**을 고르세요. 빠른 모델은 도우미의 계산 프로그램을 돌리지 못할 수 있습니다.
+- **개인 계정(Plus·Pro 등)**: 2026년 12월 기준 개인 계정은 웹에서 GitHub 저장소로 등록하거나 스킬을 올릴 수 없습니다. 대신 ChatGPT의 **프로젝트 기능**으로 도우미 전용 공간을 하나 만들어 씁니다.
   1. ChatGPT 왼쪽 "프로젝트" 제목 옆 **+**(마우스를 올리면 보임)를 눌러 새 프로젝트를 만듭니다. 이름은 예를 들어 "특정건축물 도우미"로 하고 **프로젝트 만들기**를 누릅니다. 만든 뒤 그 프로젝트 파일에 [도우미 파일](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip)(`yangseonghwa.zip`)을 받아 올립니다.
 
      <img src="docs/images/chatgpt-01-project-plus.png" alt="ChatGPT 왼쪽 프로젝트 옆 + 버튼" width="720">
