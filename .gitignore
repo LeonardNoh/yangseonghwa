@@ -1,0 +1,10 @@
+# 사건 데이터와 사무소 정보는 저장소에 올리지 않는다
+사건기록*.json
+!**/templates/사건기록_양식.json
+사무소정보*.json
+!**/templates/사무소정보_양식.json
+출력/
+*.docx
+*.pdf
+__pycache__/
+.DS_Store
