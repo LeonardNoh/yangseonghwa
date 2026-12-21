@@ -122,6 +122,7 @@ tests/fixtures/                   시험용 가상 예시(스킬 zip에는 안 �
 tools/build_web_zip.py            웹·앱 업로드용 스킬 zip 만들기
 web/ChatGPT_프로젝트_지침.txt      ChatGPT 프로젝트 지침에 붙여 넣을 글
 .github/workflows/release-web-zip.yml  릴리스에 업로드 파일 붙이기
+docs/images/                      README 화면 캡처(2026.12 claude.ai·ChatGPT PC 웹)
 README.md                         건축사사무소용 사용 매뉴얼
 PROJECT.md                        이 문서
 CHANGELOG.md                      변경 내역
