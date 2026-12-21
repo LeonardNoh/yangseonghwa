@@ -6,7 +6,7 @@
     {
       "name": "teukgeon",
       "source": "./plugins/teukgeon",
-      "description": "특정건축물정리법 사건을 상담부터 업무종료까지 돕는 건축사사무소용 스킬"
+      "description": "특정건축물정리법 프로젝트를 상담부터 업무종료까지 돕는 건축사사무소용 스킬"
     }
   ]
 }
