@@ -1,5 +1,5 @@
 ---
-name: case-work
+name: yangseonghwa
 description: 「특정건축물 정리에 관한 특별조치법」(법률 제21820호, 2026.12.17 시행, 신고기간 2028.6.16까지) 프로젝트를 건축사사무소가 건축주 첫 연락부터 업무종료까지 처리하도록 돕는다. 특정건축물, 양성화, 무허가·무단증축 주택, 세움터 특정건축물신고, 현장조사서, 용역계약서, 과태료 질문에 쓴다.
 ---
 
@@ -7,7 +7,7 @@ description: 「특정건축물 정리에 관한 특별조치법」(법률 제21
 
 건축사사무소가 특정건축물 프로젝트 한 건을 11단계로 처리할 때, 단계마다 확인할 것과 근거 조문, 바로 쓸 서류 초안을 낸다.
 
-아래에서 `references/`, `scripts/`, `templates/`와 `<스킬폴더>`는 모두 이 SKILL.md가 있는 폴더 기준 경로다. Claude Code에서는 그 폴더가 `${CLAUDE_PLUGIN_ROOT}/skills/case-work/`이다. 위 변수가 글자 그대로 보이는 환경(claude.ai, ChatGPT, Codex 등)에서는 이 SKILL.md 파일의 위치로 폴더를 찾는다.
+아래에서 `references/`, `scripts/`, `templates/`와 `<스킬폴더>`는 모두 이 SKILL.md가 있는 폴더 기준 경로다. Claude Code에서는 그 폴더가 `${CLAUDE_PLUGIN_ROOT}/skills/yangseonghwa/`이다. 위 변수가 글자 그대로 보이는 환경(claude.ai, ChatGPT, Codex 등)에서는 이 SKILL.md 파일의 위치로 폴더를 찾는다.
 
 ## 공통 원칙
 

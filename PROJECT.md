@@ -10,7 +10,7 @@
 
 ### 웹·앱 (claude.ai, ChatGPT)
 
-릴리스에 붙는 `yangseonghwa.zip`(버전 없는 이름, 같은 파일이 `yangseonghwa-v<버전>.zip`으로도 붙음)을 올립니다. README의 받기 링크는 `https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip`라서 새 릴리스를 게시하면 자동으로 새 파일을 가리킵니다. zip은 `python3 tools/build_web_zip.py`로 만들고, 릴리스를 게시하면 `.github/workflows/release-web-zip.yml`이 자동으로 만들어 붙입니다(수동 실행: Actions → 웹·앱 업로드 파일 붙이기 → 태그 입력). zip 맨 위에 `case-work/` 폴더 하나가 있어야 claude.ai가 스킬로 인식합니다.
+릴리스에 붙는 `yangseonghwa.zip`(버전 없는 이름, 같은 파일이 `yangseonghwa-v<버전>.zip`으로도 붙음)을 올립니다. README의 받기 링크는 `https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip`라서 새 릴리스를 게시하면 자동으로 새 파일을 가리킵니다. zip은 `python3 tools/build_web_zip.py`로 만들고, 릴리스를 게시하면 `.github/workflows/release-web-zip.yml`이 자동으로 만들어 붙입니다(수동 실행: Actions → 웹·앱 업로드 파일 붙이기 → 태그 입력). zip 맨 위에 `yangseonghwa/` 폴더 하나가 있어야 claude.ai가 스킬로 인식합니다.
 
 웹·앱 환경 차이와 대응:
 
@@ -37,7 +37,7 @@ codex plugin marketplace add LeonardNoh/yangseonghwa
 codex plugin add teukgeon@yangseonghwa
 ```
 
-Codex에서는 `$`를 입력해 case-work 스킬을 고르거나, 특정건축물 프로젝트 이야기를 하면 스킬이 쓰입니다.
+Codex에서는 `$`를 입력해 yangseonghwa 스킬을 고르거나, 특정건축물 프로젝트 이야기를 하면 스킬이 쓰입니다.
 
 ### ChatGPT 데스크톱 앱
 
@@ -49,7 +49,7 @@ OpenAI 문서에 따르면 ChatGPT 데스크톱 앱은 Codex와 같은 플러그
 
 ### 수동 설치 (Codex 등 Agent Skills 표준 도구)
 
-`plugins/teukgeon/skills/case-work` 폴더를 통째로 `~/.agents/skills/case-work`(내 컴퓨터 전체) 또는 작업 폴더의 `.agents/skills/case-work`에 복사합니다.
+`plugins/teukgeon/skills/yangseonghwa` 폴더를 통째로 `~/.agents/skills/yangseonghwa`(내 컴퓨터 전체) 또는 작업 폴더의 `.agents/skills/yangseonghwa`에 복사합니다.
 
 ### 공통 준비
 
@@ -61,7 +61,7 @@ pip install python-docx reportlab
 
 ## 쓰는 법
 
-설치 후 특정건축물 프로젝트 이야기를 하면 스킬이 자동으로 쓰입니다. 직접 부르려면 Claude Code에서는 `/teukgeon:case-work`, Codex에서는 `$`를 입력해 case-work를 고릅니다.
+설치 후 특정건축물 프로젝트 이야기를 하면 스킬이 자동으로 쓰입니다. 직접 부르려면 Claude Code에서는 `/teukgeon:yangseonghwa`, Codex에서는 `$`를 입력해 yangseonghwa를 고릅니다.
 
 프로젝트 기록(`프로젝트기록.json`)과 사무소 정보(`사무소정보.json`)는 작업 폴더의 프로젝트 폴더(`프로젝트_<프로젝트번호>/`)에 저장되며, 이 저장소에는 올라가지 않습니다.
 
@@ -73,7 +73,7 @@ v0.1.0은 11단계 전부에 단계별 진행 안내와 서류 문안(질문지,
 
 - `프로젝트묶음.py`: 프로젝트 폴더 ↔ `프로젝트_<번호>.zip` 묶기·풀기(웹·앱에서 프로젝트를 대화 사이에 이어 가는 방법)
 - `프로젝트폴더.py`: 상담을 시작할 때 프로젝트 폴더를 만들고 프로젝트기록, 상담카드, 용역계약서 빈 양식, 시행령 별지 제1호(신고서)·제2호(현장조사서) 공식 서식, 현장조사 의견작성표, 설계도서 목록, 신고서 입력값, 첨부서류 체크리스트, 단계별 문안을 한 번에 담습니다. `--갱신`으로 프로젝트기록 값에 맞춰 다시 만듭니다
-- `상담카드.py`: 상담 때 출력해 쓰는 A4 2쪽 질문지(PDF). 빈 카드는 [`templates/상담카드.pdf`](plugins/teukgeon/skills/case-work/templates/상담카드.pdf)로 바로 출력할 수 있고, 프로젝트기록이 있으면 아는 값을 미리 채웁니다
+- `상담카드.py`: 상담 때 출력해 쓰는 A4 2쪽 질문지(PDF). 빈 카드는 [`templates/상담카드.pdf`](plugins/teukgeon/skills/yangseonghwa/templates/상담카드.pdf)로 바로 출력할 수 있고, 프로젝트기록이 있으면 아는 값을 미리 채웁니다
 - `프로젝트현황.py`: 지금 단계, 할 일, 빠진 값, 법정 기한(신고 마감·심의 30일·사용승인 30일·조건부 1년·과태료 납부기한), 단계별 점검, 현장사진 목록
 - `가능여부검토.py`: 3단계 판정 트리, 동별 면적 판정, 예상 과태료, 검토서
 - `계약서작성.py`: 4단계 용역계약서(.docx)
@@ -96,7 +96,7 @@ v0.1.0은 11단계 전부에 단계별 진행 안내와 서류 문안(질문지,
 plugins/teukgeon/
   .claude-plugin/plugin.json      Claude Code용 정보
   plugin.json                     Codex·ChatGPT용 정보
-  skills/case-work/
+  skills/yangseonghwa/
     SKILL.md                     단계 판별과 공통 원칙
     references/법령_핵심정리.md    법률·시행령·가이드·세움터 매뉴얼 요약 (2026.12.21 기준)
     references/연락상담단계.md     1·2단계 첫 질문, 안내 문자, 필요서류, 상담 결과 안내문

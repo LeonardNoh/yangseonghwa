@@ -8,7 +8,7 @@
                                  이름이 버전마다 같아 README의 "최신 버전 받기" 링크
                                  (releases/latest/download/yangseonghwa.zip)가 늘 최신을 가리킨다
   yangseonghwa-v<버전>.zip          같은 파일, 버전을 붙인 이름(보관용)
-                                 zip 맨 위에 case-work/ 폴더 하나, 그 안에 SKILL.md (claude.ai 업로드 규칙)
+                                 zip 맨 위에 yangseonghwa/ 폴더 하나, 그 안에 SKILL.md (claude.ai 업로드 규칙)
   yangseonghwa-chatgpt-instructions.txt  ChatGPT 개인 요금제에서 프로젝트 지침에 붙여 넣을 글
                                  (원본 web/ChatGPT_프로젝트_지침.txt. 릴리스 파일 이름은 한글이 바뀌지 않게 영문)
 
@@ -22,7 +22,7 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, "plugins", "teukgeon", "skills", "case-work")
+SKILL = os.path.join(ROOT, "plugins", "teukgeon", "skills", "yangseonghwa")
 건너뜀 = {"__pycache__", ".DS_Store", "Thumbs.db"}
 
 
@@ -59,7 +59,7 @@ def main():
                 if 이름 in 건너뜀 or 이름.endswith(".pyc"):
                     continue
                 p = os.path.join(root, 이름)
-                z.write(p, os.path.join("case-work", os.path.relpath(p, SKILL)).replace(os.sep, "/"))
+                z.write(p, os.path.join("yangseonghwa", os.path.relpath(p, SKILL)).replace(os.sep, "/"))
                 개수 += 1
     shutil.copyfile(zip경로, os.path.join(out, "yangseonghwa.zip"))
     지침 = os.path.join(out, "yangseonghwa-chatgpt-instructions.txt")

@@ -3,7 +3,7 @@
 # 사용법: bash tests/smoke.sh   (계약서 작성은 python-docx가 있을 때만)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-S="$ROOT/plugins/teukgeon/skills/case-work"
+S="$ROOT/plugins/teukgeon/skills/yangseonghwa"
 T="$(mktemp -d)"
 trap 'rm -rf "$T"' EXIT
 
@@ -134,7 +134,7 @@ python3 - "$T/dist.json" <<'PY'
 import json, sys, zipfile
 r = json.load(open(sys.argv[1]))
 n = zipfile.ZipFile(r["zip"]).namelist()
-assert "case-work/SKILL.md" in n and all(x.startswith("case-work/") for x in n), n[:3]
+assert "yangseonghwa/SKILL.md" in n and all(x.startswith("yangseonghwa/") for x in n), n[:3]
 assert not any("__pycache__" in x for x in n)
 import os
 d = os.path.dirname(r["zip"])
