@@ -4,7 +4,7 @@
   python3 tools/build_web_zip.py [출력폴더]     # 기본: dist/
 
 만드는 것:
-  case-work-v<버전>.zip          Claude(웹·데스크톱·모바일)와 ChatGPT에 올리는 스킬 zip.
+  yangseonghwa-v<버전>.zip          Claude(웹·데스크톱·모바일)와 ChatGPT에 올리는 스킬 zip.
                                  zip 맨 위에 case-work/ 폴더 하나, 그 안에 SKILL.md (claude.ai 업로드 규칙)
   ChatGPT_프로젝트_지침.txt       ChatGPT 개인 요금제에서 프로젝트 지침에 붙여 넣을 글
 
@@ -46,7 +46,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     검사()
     v = 버전()
-    zip경로 = os.path.join(out, f"case-work-v{v}.zip")
+    zip경로 = os.path.join(out, f"yangseonghwa-v{v}.zip")
     개수 = 0
     with zipfile.ZipFile(zip경로, "w", zipfile.ZIP_DEFLATED) as z:
         for root, dirs, files in os.walk(SKILL):

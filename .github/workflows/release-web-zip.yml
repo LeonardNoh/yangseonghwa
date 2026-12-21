@@ -23,4 +23,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
-        run: gh release upload "$TAG" dist/case-work-v*.zip dist/ChatGPT_프로젝트_지침.txt --clobber
+        run: gh release upload "$TAG" dist/yangseonghwa-v*.zip dist/ChatGPT_프로젝트_지침.txt --clobber

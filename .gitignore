@@ -1,10 +1,10 @@
-# 사건 데이터와 사무소 정보는 저장소에 올리지 않는다
-사건기록*.json
-!**/templates/사건기록_양식.json
+# 프로젝트 데이터와 사무소 정보는 저장소에 올리지 않는다
+프로젝트기록*.json
+!**/templates/프로젝트기록_양식.json
 사무소정보*.json
 !**/templates/사무소정보_양식.json
 출력/
-사건_*/
+프로젝트_*/
 *.docx
 *.pdf
 __pycache__/
@@ -13,3 +13,6 @@ __pycache__/
 !**/templates/서식/*.pdf
 !**/templates/계약서_빈양식.docx
 dist/
+# v0.1.0 이전 이름
+사건기록*.json
+사건_*/

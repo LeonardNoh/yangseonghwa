@@ -3,15 +3,15 @@
 
 사용법:
   python3 상담카드.py 출력/상담카드.pdf                          # 빈 카드
-  python3 상담카드.py 출력/상담카드_<사건번호>.pdf --사건기록 사건기록.json  # 아는 값을 미리 채움
+  python3 상담카드.py 출력/상담카드_<프로젝트번호>.pdf --프로젝트기록 프로젝트기록.json  # 아는 값을 미리 채움
   python3 상담카드.py 출력/상담카드.pdf --사무소정보 사무소정보.json        # 머리에 사무소명·연락처
   옵션: --font <글꼴 .ttf/.ttc 경로> [--font-bold <굵은 글꼴 경로>]
 
 - reportlab이 필요하다: pip install reportlab
 - 한글 글꼴은 스킬에 넣은 나눔고딕(templates/글꼴/)을 먼저 쓰고, 없으면 맑은 고딕(Windows), Apple SD 고딕 Neo(macOS), 나눔고딕·Pretendard(.ttf)를 차례로 찾아 PDF에 넣는다.
   없으면 PDF 보기 프로그램의 한글 글꼴을 쓰는 방식(HYGothic)으로 만든다.
-- 질문 순서는 사건기록의 `검토` 항목과 references/연락상담단계.md의 첫 질문 목록을 따른다.
-  카드를 채운 뒤에는 그 값을 사건기록에 옮겨 적고 가능여부검토.py를 돌린다.
+- 질문 순서는 프로젝트기록의 `검토` 항목과 references/연락상담단계.md의 첫 질문 목록을 따른다.
+  카드를 채운 뒤에는 그 값을 프로젝트기록에 옮겨 적고 가능여부검토.py를 돌린다.
 
 근거: 「특정건축물 정리에 관한 특별조치법」(법률 제21820호) 제2·3·6·7·9조, 부칙 제2~4조, 업무처리 가이드(2026.12.16).
 """
@@ -58,6 +58,35 @@ for p in glob.glob("/usr/share/fonts/**/Pretendard-Regular.ttf", recursive=True)
     후보.append((p, p.replace("Regular", "Bold"), 0))
 
 
+# 글꼴에 없는 글자는 뜻이 같은 글자로 바꿔 쓴다(나눔고딕에는 ㎡·①이 없다).
+대체글자 = {"㎡": "m²", "①": " 1항", "②": " 2항", "③": " 3항", "④": " 4항", "⑤": " 5항", "−": "-"}
+없는글자 = set()
+
+
+def 글자(s):
+    if not 없는글자 or not s:
+        return s
+    return "".join(대체글자.get(ch, ch) if ch in 없는글자 else ch for ch in s)
+
+
+class 글자캔버스(canvas.Canvas):
+    def drawString(self, x, y, s, *a, **k):
+        return super().drawString(x, y, 글자(s), *a, **k)
+
+    def drawCentredString(self, x, y, s, *a, **k):
+        return super().drawCentredString(x, y, 글자(s), *a, **k)
+
+    def drawRightString(self, x, y, s, *a, **k):
+        return super().drawRightString(x, y, 글자(s), *a, **k)
+
+
+def _없는글자_찾기(글꼴):
+    표 = getattr(getattr(글꼴, "face", None), "charToGlyph", None)
+    없는글자.clear()
+    if 표 is not None:
+        없는글자.update(ch for ch in 대체글자 if ord(ch) not in 표)
+
+
 def 글꼴_등록(경로=None, 굵은경로=None):
     """(보통, 굵게, 설명)을 돌려준다."""
     목록 = [(경로, 굵은경로 or 경로, 0)] if 경로 else 후보
@@ -66,6 +95,7 @@ def 글꼴_등록(경로=None, 굵은경로=None):
             continue
         try:
             pdfmetrics.registerFont(TTFont("KR", 보통, subfontIndex=idx))
+            _없는글자_찾기(pdfmetrics.getFont("KR"))
             if 굵게 and os.path.exists(굵게) and 굵게 != 보통:
                 pdfmetrics.registerFont(TTFont("KR-B", 굵게, subfontIndex=idx))
                 return "KR", "KR-B", 보통
@@ -78,7 +108,7 @@ def 글꼴_등록(경로=None, 굵은경로=None):
     return "HYGothic-Medium", "HYGothic-Medium", "HYGothic-Medium(PDF에 넣지 않음)"
 
 
-# ------------------------------------------------------------------ 사건기록에서 미리 채울 값
+# ------------------------------------------------------------------ 프로젝트기록에서 미리 채울 값
 def 값(d, 경로, 기본=""):
     for k in 경로.split("."):
         if not isinstance(d, dict):
@@ -100,9 +130,9 @@ def 숫자글(v):
 
 
 class 카드:
-    def __init__(self, c, 보통, 굵게, 사건, 사무소):
+    def __init__(self, c, 보통, 굵게, 프로젝트, 사무소):
         self.c, self.f, self.b = c, 보통, 굵게
-        self.사건, self.사무소 = 사건 or {}, 사무소 or {}
+        self.프로젝트, self.사무소 = 프로젝트 or {}, 사무소 or {}
         self.y = H - 14 * mm
         self.쪽 = 1
 
@@ -111,7 +141,7 @@ class 카드:
         self.c.setFont(self.b if 굵게 else self.f, 크기)
         self.c.setFillColor(색)
         self.c.drawString(x, y, s)
-        return x + pdfmetrics.stringWidth(s, self.b if 굵게 else self.f, 크기)
+        return x + pdfmetrics.stringWidth(글자(s), self.b if 굵게 else self.f, 크기)
 
     def 손글(self, x, y, s, 크기=9):
         if s:
@@ -221,7 +251,7 @@ class 카드:
 
     # 내용 -----------------------------------------------------------
     def 머리(self):
-        s, o = self.사건, self.사무소
+        s, o = self.프로젝트, self.사무소
         self.글(좌, self.y, "특정건축물 상담카드", 16, 굵게=True)
         if o.get("사무소명"):
             self.c.setFont(self.f, 8)
@@ -232,8 +262,8 @@ class 카드:
         self.글(좌, self.y, "「특정건축물 정리에 관한 특별조치법」 사용승인 가능 여부를 첫 상담에서 확인하기 위한 질문지. "
                 "모르는 칸은 비우고 \"?\" 표시.", 7.6, 색=보조)
         self.y -= 15
-        x = self.항목("사건번호", 좌)
-        x = self.밑줄(x, self.y, 72, 값(s, "사건번호")) + 10
+        x = self.항목("프로젝트번호", 좌)
+        x = self.밑줄(x, self.y, 72, 값(s, "프로젝트번호")) + 10
         x = self.항목("상담일", x)
         x = self.밑줄(x, self.y, 70, 값(s, "일정.상담일")) + 10
         x = self.항목("상담자", x)
@@ -244,9 +274,9 @@ class 카드:
         self.y -= 6
 
     def 쪽1(self):
-        s = self.사건
+        s = self.프로젝트
         검 = s.get("검토") or {}
-        self.섹션("1", "건축주", "개인정보는 사건기록에만 보관")
+        self.섹션("1", "건축주", "개인정보는 프로젝트기록에만 보관")
         x = self.항목("성명")
         x = self.밑줄(x, self.y, 120, 값(s, "건축주.성명")) + 12
         x = self.항목("연락처", x)
@@ -265,8 +295,8 @@ class 카드:
         self.줄바꿈()
         x = self.항목("지자체(시·군·구)")
         x = self.밑줄(x, self.y, 120, 값(검, "지자체")) + 8
-        self.글(x, self.y, "단독 165~330㎡ 조례:", 8.2)
-        self.선택(x + 82, self.y, ["있음", "없음(165㎡까지)", "확인 필요"])
+        x = self.글(x, self.y, "단독 165~330㎡ 조례:", 8.2) + 4
+        self.선택(x, self.y, ["있음", "없음(165㎡까지)", "확인 필요"])
         self.줄바꿈()
         종류들 = [d.get("종류") for d in 검.get("동", []) if d.get("종류")]
         x = self.항목("대장상 용도")
@@ -340,14 +370,14 @@ class 카드:
         self.쪽끝()
 
     def 쪽2(self):
-        s = self.사건
+        s = self.프로젝트
         검 = s.get("검토") or {}
         대 = 검.get("대지") or {}
         강 = 검.get("이행강제금") or {}
         self.글(좌, self.y, "특정건축물 상담카드 (2쪽)", 10, 굵게=True, 색=보조)
         x = 우 - 150
-        self.글(x, self.y, "사건번호", 8.2, 굵게=True)
-        self.밑줄(x + 38, self.y, 110, 값(s, "사건번호"))
+        self.글(x, self.y, "프로젝트번호", 8.2, 굵게=True)
+        self.밑줄(x + 38, self.y, 110, 값(s, "프로젝트번호"))
         self.y -= 8
 
         self.섹션("5", "대지와 도로", "도로 3m·접도 2m (법 제6조①2호), 소방 특례 (영 제7조)")
@@ -397,7 +427,7 @@ class 카드:
         x = self.항목("부과 받은 적")
         횟수 = 강.get("부과횟수")
         x = self.선택(x, self.y, ["없음", "있음", "모름"],
-                    (["없음"] if 횟수 == 0 and s.get("사건번호") else (["있음"] if 횟수 else []))) + 8
+                    (["없음"] if 횟수 == 0 and s.get("프로젝트번호") else (["있음"] if 횟수 else []))) + 8
         x = self.항목("부과 횟수", x)
         x = self.밑줄(x, self.y, 22, 횟수 if 횟수 else "") + 2
         x = self.글(x, self.y, "회") + 6
@@ -468,7 +498,7 @@ class 카드:
 def main(argv=None):
     p = argparse.ArgumentParser(description="특정건축물 상담카드 PDF")
     p.add_argument("출력", help="PDF 저장 경로")
-    p.add_argument("--사건기록", help="아는 값을 미리 채울 사건기록.json")
+    p.add_argument("--프로젝트기록", help="아는 값을 미리 채울 프로젝트기록.json")
     p.add_argument("--사무소정보", help="머리에 넣을 사무소정보.json")
     p.add_argument("--font", help="한글 글꼴 경로(.ttf/.ttc)")
     p.add_argument("--font-bold", help="굵은 한글 글꼴 경로")
@@ -478,20 +508,23 @@ def main(argv=None):
         if not path:
             return {}
         with open(path, encoding="utf-8") as f:
-            return json.load(f)
+            d = json.load(f)
+        if "사건번호" in d:   # v0.1.0 기록
+            d.setdefault("프로젝트번호", d.pop("사건번호"))
+        return d
 
-    사건, 사무소 = 읽기(a.사건기록), 읽기(a.사무소정보)
+    프로젝트, 사무소 = 읽기(a.프로젝트기록), 읽기(a.사무소정보)
     보통, 굵게, 설명 = 글꼴_등록(a.font, a.font_bold)
     os.makedirs(os.path.dirname(os.path.abspath(a.출력)), exist_ok=True)
-    c = canvas.Canvas(a.출력, pagesize=A4)
+    c = 글자캔버스(a.출력, pagesize=A4)
     c.setTitle("특정건축물 상담카드")
     c.setAuthor(사무소.get("사무소명") or "teukgeon")
-    k = 카드(c, 보통, 굵게, 사건, 사무소)
+    k = 카드(c, 보통, 굵게, 프로젝트, 사무소)
     k.머리()
     k.쪽1()
     k.쪽2()
     c.save()
-    json.dump({"출력": a.출력, "쪽수": 2, "글꼴": 설명, "미리채움": bool(사건)}, sys.stdout, ensure_ascii=False, indent=2)
+    json.dump({"출력": a.출력, "쪽수": 2, "글꼴": 설명, "미리채움": bool(프로젝트)}, sys.stdout, ensure_ascii=False, indent=2)
     print()
 
 
