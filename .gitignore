@@ -11,3 +11,4 @@ __pycache__/
 .DS_Store
 !**/templates/상담카드.pdf
 !**/templates/서식/*.pdf
+!**/templates/계약서_빈양식.docx

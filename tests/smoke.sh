@@ -73,10 +73,11 @@ else
 fi
 # 사건 폴더
 test -s "$S/templates/서식/별지1_특정건축물신고서.pdf"
+test -s "$S/templates/계약서_빈양식.docx"
 test -s "$S/templates/서식/별지2_특정건축물현장조사서.pdf"
 python3 "$S/scripts/사건폴더.py" "$T/작업" --사건번호 시험-001 --주소 "시험시 시험동 1" > /dev/null
 C="$T/작업/사건_시험-001"
-for f in 사건기록.json README.md 01_상담/상담카드.pdf 04_현장조사/별지2_특정건축물현장조사서.pdf 04_현장조사/현장조사_의견작성표.md \
+for f in 사건기록.json README.md 01_상담/상담카드.pdf 03_계약/계약서_빈양식.docx 04_현장조사/별지2_특정건축물현장조사서.pdf 04_현장조사/현장조사_의견작성표.md \
          05_설계도서/설계도서_목록.md 06_신고/별지1_특정건축물신고서.pdf 06_신고/신고서_입력값.md 06_신고/첨부서류_체크리스트.md; do
   test -s "$C/$f" || { echo "없음: $f"; exit 1; }
 done

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""특정건축물 첫 상담카드(PDF, A4 2쪽): 상담 때 출력해 손으로 채우는 질문지
+"""특정건축물 상담카드(PDF, A4 2쪽): 상담 때 출력해 손으로 채우는 질문지
 
 사용법:
   python3 상담카드.py 출력/상담카드.pdf                          # 빈 카드
@@ -219,7 +219,7 @@ class 카드:
     # 내용 -----------------------------------------------------------
     def 머리(self):
         s, o = self.사건, self.사무소
-        self.글(좌, self.y, "특정건축물 첫 상담카드", 16, 굵게=True)
+        self.글(좌, self.y, "특정건축물 상담카드", 16, 굵게=True)
         if o.get("사무소명"):
             self.c.setFont(self.f, 8)
             self.c.setFillColor(보조)
@@ -341,7 +341,7 @@ class 카드:
         검 = s.get("검토") or {}
         대 = 검.get("대지") or {}
         강 = 검.get("이행강제금") or {}
-        self.글(좌, self.y, "특정건축물 첫 상담카드 (2쪽)", 10, 굵게=True, 색=보조)
+        self.글(좌, self.y, "특정건축물 상담카드 (2쪽)", 10, 굵게=True, 색=보조)
         x = 우 - 150
         self.글(x, self.y, "사건번호", 8.2, 굵게=True)
         self.밑줄(x + 38, self.y, 110, 값(s, "사건번호"))
@@ -463,7 +463,7 @@ class 카드:
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="특정건축물 첫 상담카드 PDF")
+    p = argparse.ArgumentParser(description="특정건축물 상담카드 PDF")
     p.add_argument("출력", help="PDF 저장 경로")
     p.add_argument("--사건기록", help="아는 값을 미리 채울 사건기록.json")
     p.add_argument("--사무소정보", help="머리에 넣을 사무소정보.json")
@@ -481,7 +481,7 @@ def main(argv=None):
     보통, 굵게, 설명 = 글꼴_등록(a.font, a.font_bold)
     os.makedirs(os.path.dirname(os.path.abspath(a.출력)), exist_ok=True)
     c = canvas.Canvas(a.출력, pagesize=A4)
-    c.setTitle("특정건축물 첫 상담카드")
+    c.setTitle("특정건축물 상담카드")
     c.setAuthor(사무소.get("사무소명") or "teukgeon")
     k = 카드(c, 보통, 굵게, 사건, 사무소)
     k.머리()
