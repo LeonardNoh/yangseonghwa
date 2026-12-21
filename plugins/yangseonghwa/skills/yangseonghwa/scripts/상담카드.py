@@ -518,7 +518,7 @@ def main(argv=None):
     os.makedirs(os.path.dirname(os.path.abspath(a.출력)), exist_ok=True)
     c = 글자캔버스(a.출력, pagesize=A4)
     c.setTitle("특정건축물 상담카드")
-    c.setAuthor(사무소.get("사무소명") or "teukgeon")
+    c.setAuthor(사무소.get("사무소명") or "yangseonghwa")
     k = 카드(c, 보통, 굵게, 프로젝트, 사무소)
     k.머리()
     k.쪽1()

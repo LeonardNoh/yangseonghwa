@@ -14,7 +14,9 @@ Claude나 ChatGPT를 **웹(브라우저)이나 휴대폰·PC 앱**에서 쓰시�
 
 ### 1-1. 도우미 파일 받기
 
-[최신 릴리스](https://github.com/LeonardNoh/yangseonghwa/releases/latest) 페이지 아래 "Assets"에서 **`yangseonghwa-v0.1.1.zip`**을 내려받습니다. 압축은 풀지 마세요. zip 그대로 올립니다.
+**[⬇ 도우미 파일 받기 (yangseonghwa.zip)](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip)**
+
+누르면 늘 최신 버전이 내려받아집니다. 압축은 풀지 마세요. zip 그대로 올립니다. (예전 버전은 [릴리스 페이지](https://github.com/LeonardNoh/yangseonghwa/releases)에 있습니다.)
 
 ### 1-2. Claude에 올리기 (추천)
 
@@ -23,7 +25,9 @@ Claude나 ChatGPT를 **웹(브라우저)이나 휴대폰·PC 앱**에서 쓰시�
 1. 왼쪽 아래 이름 → **설정 → 기능(Capabilities)**에서 **"코드 실행 및 파일 생성"**(새 화면에서는 "파일 만들기·편집")을 켭니다.
 2. 왼쪽 메뉴의 **플러그인(Plugins)** → **추가(Add)** → **플러그인 올리기(Upload plugin)**를 누르고 받은 zip을 고릅니다.
    - 화면에 "Customize"가 보이면 **Customize → Skills → + → 스킬 만들기 → 스킬 올리기(Upload a skill)**로 올립니다.
-3. 목록에 `case-work`가 보이고 켜져 있으면 끝입니다. (zip 이름은 `yangseonghwa`지만, 안에 든 스킬 이름은 `case-work`로 보입니다.)
+3. 목록에 `yangseonghwa`가 보이고 켜져 있으면 끝입니다.
+
+> v0.1.0 또는 v0.1.1 미리보기에서 `case-work`라는 이름으로 올리신 적이 있으면, 그 스킬은 끄거나 지우고 새 `yangseonghwa`만 켜 두세요. 둘 다 켜져 있으면 어느 쪽이 쓰일지 정해지지 않습니다.
 
 한 번 올리면 같은 계정의 휴대폰 앱에서도 씁니다. 새 버전이 나오면 같은 방법으로 새 zip을 올립니다.
 
@@ -33,8 +37,8 @@ Claude나 ChatGPT를 **웹(브라우저)이나 휴대폰·PC 앱**에서 쓰시�
 
 - **회사 계정(Business·Enterprise·Edu)**: 왼쪽 **플러그인(Plugins) → 스킬(Skills) → 만들기(Create) → 내 컴퓨터에서 올리기**로 같은 zip을 올립니다. 워크스페이스 관리자가 스킬을 켜 두어야 합니다. 대화할 때 **Thinking(생각하기) 모델**을 고르세요. 빠른 모델은 도우미의 계산 프로그램을 돌리지 못할 수 있습니다.
 - **개인 계정(Plus·Pro 등)**: 2026년 12월 기준 개인 계정은 스킬을 올릴 수 없습니다. 대신 ChatGPT의 **프로젝트 기능**으로 도우미 전용 공간을 하나 만들어 씁니다.
-  1. ChatGPT 왼쪽 메뉴에서 새 프로젝트(예: "특정건축물 도우미")를 만들고 그 파일에 `yangseonghwa-v0.1.1.zip`을 올립니다.
-  2. 같은 릴리스의 `ChatGPT_프로젝트_지침.txt` 내용을 그 프로젝트의 **지침(Instructions)**에 붙여 넣습니다.
+  1. ChatGPT 왼쪽 메뉴에서 새 프로젝트(예: "특정건축물 도우미")를 만들고 그 파일에 받은 `yangseonghwa.zip`을 올립니다.
+  2. **[ChatGPT 지침 받기](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa-chatgpt-instructions.txt)**로 받은 글을 그 프로젝트의 **지침(Instructions)**에 붙여 넣습니다.
   3. 특정건축물 일은 늘 이 공간 안에서 새 대화를 열어 시작합니다.
 
 > ChatGPT 경로는 OpenAI 문서로만 확인했고 직접 시험하지 않았습니다. Claude 쪽이 더 확실합니다.
@@ -194,7 +198,7 @@ Claude 왼쪽 메뉴의 **프로젝트** 기능에 건축주 한 건마다 하�
 ## 5. 자주 묻는 것
 
 **Q. 상담카드만 바로 출력하고 싶어요.**
-"상담카드 줘"라고 하세요. 빈 카드는 [여기](plugins/teukgeon/skills/case-work/templates/상담카드.pdf)에서도 받을 수 있습니다.
+"상담카드 줘"라고 하세요. 빈 카드는 [여기](plugins/yangseonghwa/skills/yangseonghwa/templates/상담카드.pdf)에서도 받을 수 있습니다.
 
 **Q. 우리 구청에 단독주택 330㎡까지 허용하는 조례가 있나요?**
 도우미가 아는 지자체는 알려 줍니다. 모르는 지자체는 조례를 확인하라고 안내합니다. 2026년 12월 21일 기준 서울특별시와 영등포구에는 그 조례가 없어 단독주택은 165㎡까지만 대상입니다. 조례는 새로 생길 수 있으니 접수 전에 구청에 확인하세요.
@@ -203,7 +207,7 @@ Claude 왼쪽 메뉴의 **프로젝트** 기능에 건축주 한 건마다 하�
 근거 조문을 함께 보여 주니 원문과 비교해 보세요. 법령 정리는 2026년 12월 21일 기준입니다. 이상한 점은 "이 판단 근거가 뭐야?"라고 물으면 설명합니다.
 
 **Q. 새 버전이 나왔다는데 어떻게 받나요?**
-[릴리스 페이지](https://github.com/LeonardNoh/yangseonghwa/releases/latest)에서 새 zip을 받아 1-2(또는 1-3)와 같은 방법으로 다시 올립니다. 이미 받은 프로젝트 파일은 그대로 씁니다. 바뀐 내용은 [변경 내역](CHANGELOG.md)에 있습니다.
+1-1의 [도우미 파일 받기](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip) 링크를 다시 눌러 새 zip을 받아 1-2(또는 1-3)와 같은 방법으로 다시 올립니다. 이미 받은 프로젝트 파일은 그대로 씁니다. 바뀐 내용은 [변경 내역](CHANGELOG.md)에 있습니다.
 
 **Q. 예전 버전에서 받은 `사건_….zip`도 쓸 수 있나요?**
 네. 그대로 올리면 도우미가 새 이름(`프로젝트_….zip`)으로 바꿔 이어서 작업합니다.
