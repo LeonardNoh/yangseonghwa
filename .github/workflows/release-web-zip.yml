@@ -1,0 +1,26 @@
+# 릴리스를 만들면 웹·앱 업로드용 스킬 zip과 ChatGPT 프로젝트 지침을 릴리스에 붙인다.
+name: 웹·앱 업로드 파일 붙이기
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "파일을 붙일 릴리스 태그 (예: v0.1.1)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - run: python3 tools/build_web_zip.py dist
+      - run: bash tests/smoke.sh
+      - name: 릴리스에 업로드
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" dist/yangseonghwa.zip dist/yangseonghwa-v*.zip dist/yangseonghwa-chatgpt-instructions.txt --clobber
