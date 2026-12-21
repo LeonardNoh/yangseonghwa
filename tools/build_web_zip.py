@@ -4,9 +4,13 @@
   python3 tools/build_web_zip.py [출력폴더]     # 기본: dist/
 
 만드는 것:
-  yangseonghwa-v<버전>.zip          Claude(웹·데스크톱·모바일)와 ChatGPT에 올리는 스킬 zip.
+  yangseonghwa.zip                 Claude(웹·데스크톱·모바일)와 ChatGPT에 올리는 스킬 zip.
+                                 이름이 버전마다 같아 README의 "최신 버전 받기" 링크
+                                 (releases/latest/download/yangseonghwa.zip)가 늘 최신을 가리킨다
+  yangseonghwa-v<버전>.zip          같은 파일, 버전을 붙인 이름(보관용)
                                  zip 맨 위에 case-work/ 폴더 하나, 그 안에 SKILL.md (claude.ai 업로드 규칙)
-  ChatGPT_프로젝트_지침.txt       ChatGPT 개인 요금제에서 프로젝트 지침에 붙여 넣을 글
+  yangseonghwa-chatgpt-instructions.txt  ChatGPT 개인 요금제에서 프로젝트 지침에 붙여 넣을 글
+                                 (원본 web/ChatGPT_프로젝트_지침.txt. 릴리스 파일 이름은 한글이 바뀌지 않게 영문)
 
 릴리스(v0.1.1 등)를 만들면 .github/workflows/release-web-zip.yml이 이 스크립트를 돌려 두 파일을 릴리스에 붙인다.
 """
@@ -57,7 +61,8 @@ def main():
                 p = os.path.join(root, 이름)
                 z.write(p, os.path.join("case-work", os.path.relpath(p, SKILL)).replace(os.sep, "/"))
                 개수 += 1
-    지침 = os.path.join(out, "ChatGPT_프로젝트_지침.txt")
+    shutil.copyfile(zip경로, os.path.join(out, "yangseonghwa.zip"))
+    지침 = os.path.join(out, "yangseonghwa-chatgpt-instructions.txt")
     shutil.copyfile(os.path.join(ROOT, "web", "ChatGPT_프로젝트_지침.txt"), 지침)
     크기 = os.path.getsize(zip경로)
     assert 크기 < 30 * 1024 * 1024, "30MB를 넘으면 claude.ai에 올릴 수 없습니다"

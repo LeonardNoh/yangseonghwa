@@ -136,6 +136,10 @@ r = json.load(open(sys.argv[1]))
 n = zipfile.ZipFile(r["zip"]).namelist()
 assert "case-work/SKILL.md" in n and all(x.startswith("case-work/") for x in n), n[:3]
 assert not any("__pycache__" in x for x in n)
+import os
+d = os.path.dirname(r["zip"])
+for f in ("yangseonghwa.zip", "yangseonghwa-chatgpt-instructions.txt"):
+    assert os.path.exists(os.path.join(d, f)), f
 PY
 ok "웹·앱 업로드 zip"
 echo "모두 통과"
