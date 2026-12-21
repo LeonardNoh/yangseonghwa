@@ -7,7 +7,7 @@ description: 「특정건축물 정리에 관한 특별조치법」(법률 제21
 
 건축사사무소가 특정건축물 사건 한 건을 11단계로 처리할 때, 단계마다 확인할 것과 근거 조문, 바로 쓸 서류 초안을 낸다.
 
-이 스킬의 파일은 `${CLAUDE_PLUGIN_ROOT}/skills/case-work/` 아래에 있다. 아래에서 `references/`, `scripts/`, `templates/`는 모두 이 폴더 기준 경로다.
+아래에서 `references/`, `scripts/`, `templates/`는 모두 이 SKILL.md가 있는 폴더 기준 경로다. Claude Code에서는 그 폴더가 `${CLAUDE_PLUGIN_ROOT}/skills/case-work/`이다. 위 변수가 글자 그대로 보이는 환경(Codex, ChatGPT 등)에서는 이 SKILL.md 파일의 위치로 폴더를 찾는다.
 
 ## 공통 원칙
 
@@ -50,9 +50,11 @@ description: 「특정건축물 정리에 관한 특별조치법」(법률 제21
 
 `references/계약단계.md`를 읽고 그 순서를 따른다. 스크립트는 `python-docx`가 필요하다(`pip install python-docx`).
 
+`<스킬폴더>`는 이 SKILL.md가 있는 폴더다.
+
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/case-work/scripts/계약서작성.py" 사건기록.json 사무소정보.json --check
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/case-work/scripts/계약서작성.py" 사건기록.json 사무소정보.json 출력/계약서_<사건번호>.docx
+python3 "<스킬폴더>/scripts/계약서작성.py" 사건기록.json 사무소정보.json --check
+python3 "<스킬폴더>/scripts/계약서작성.py" 사건기록.json 사무소정보.json 출력/계약서_<사건번호>.docx
 ```
 
 ## 기준 시점
