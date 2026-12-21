@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# 예시 사건으로 스크립트를 모두 실행해 오류 없이 끝나는지 확인한다.
+# 사용법: bash tests/smoke.sh   (계약서 작성은 python-docx가 있을 때만)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+S="$ROOT/plugins/teukgeon/skills/case-work"
+T="$(mktemp -d)"
+trap 'rm -rf "$T"' EXIT
+
+ok() { echo "ok  $*"; }
+
+# JSON 양식이 모두 읽히는지
+for f in "$S"/templates/*.json "$S"/examples/*.json "$S"/references/*.json \
+         "$ROOT"/.claude-plugin/marketplace.json "$ROOT"/.agents/plugins/marketplace.json \
+         "$ROOT"/plugins/teukgeon/plugin.json "$ROOT"/plugins/teukgeon/.claude-plugin/plugin.json; do
+  python3 -c 'import json,sys; json.load(open(sys.argv[1],encoding="utf-8"))' "$f"
+done
+ok "JSON 파일"
+
+# 두 plugin.json 버전이 같은지
+python3 - "$ROOT" <<'PY'
+import json,sys
+r=sys.argv[1]
+a=json.load(open(f"{r}/plugins/teukgeon/plugin.json",encoding="utf-8"))["version"]
+b=json.load(open(f"{r}/plugins/teukgeon/.claude-plugin/plugin.json",encoding="utf-8"))["version"]
+assert a==b, f"버전 불일치 {a} != {b}"
+PY
+ok "plugin.json 버전 일치"
+
+# 빈 양식: 1단계 현황
+cp "$S/templates/사건기록_양식.json" "$T/빈.json"
+python3 "$S/scripts/사건현황.py" "$T/빈.json" --today 2026-12-21 --md "$T/빈.md" > "$T/빈_현황.json"
+python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["단계"].startswith("1 "), r["단계"]' "$T/빈_현황.json"
+ok "빈 양식 현황"
+
+# 3단계 검토 예시: 가능, 과태료 280만원
+cp "$S/examples/검토예시_영등포_다가구.json" "$T/검토.json"
+python3 "$S/scripts/가능여부검토.py" "$T/검토.json" --today 2026-12-21 --md "$T/검토.md" --write > "$T/검토_결과.json"
+python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["종합"]=="가능", r["종합"]; assert r["과태료"]["과태료"]==2800000' "$T/검토_결과.json"
+python3 "$S/scripts/사건현황.py" "$T/검토.json" --today 2026-12-21 > /dev/null
+ok "가능여부검토 예시"
+
+# 진행 예시: 9단계, 과태료 납부기한 임박 경고, 5·7·8단계 점검 통과
+P="$S/examples/진행예시_영등포_다가구.json"
+python3 "$S/scripts/사건현황.py" "$P" --today 2027-04-20 > "$T/진행.json"
+python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["단계"].startswith("9 "); assert any("과태료 납부기한" in w for w in r["경고"]), r["경고"]' "$T/진행.json"
+for n in 5 7 8; do
+  python3 "$S/scripts/사건현황.py" "$P" --점검 $n --today 2027-04-20 \
+    | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["통과"], r'
+done
+python3 "$S/scripts/사건현황.py" "$P" --사진목록 > /dev/null
+cp "$P" "$T/진행_복사.json"
+python3 "$S/scripts/사건현황.py" "$T/진행_복사.json" --단계 10 --write > /dev/null
+python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["단계"]=="10 사용승인"' "$T/진행_복사.json"
+ok "사건현황 진행 예시"
+
+# 4단계 계약서
+if python3 -c 'import docx' 2>/dev/null; then
+  python3 "$S/scripts/계약서작성.py" "$P" "$S/templates/사무소정보_양식.json" "$T/계약서.docx" > /dev/null
+  test -s "$T/계약서.docx"
+  ok "계약서 작성"
+else
+  echo "skip 계약서 작성 (python-docx 없음)"
+fi
+echo "모두 통과"
