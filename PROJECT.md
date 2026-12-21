@@ -10,6 +10,9 @@
 
 ### 웹·앱 (claude.ai, ChatGPT)
 
+claude.ai는 플러그인 → 추가 → 마켓플레이스 추가 → 저장소에서 추가에 `LeonardNoh/yangseonghwa`를 넣으면 main의 `.claude-plugin/marketplace.json`을 읽어 설치하고, 자동 동기화를 켜 두면 main이 바뀔 때 따라갑니다. 그래서 main에는 배포한 버전만 합칩니다.
+
+
 릴리스에 붙는 `yangseonghwa.zip`(버전 없는 이름, 같은 파일이 `yangseonghwa-v<버전>.zip`으로도 붙음)을 올립니다. README의 받기 링크는 `https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip`라서 새 릴리스를 게시하면 자동으로 새 파일을 가리킵니다. zip은 `python3 tools/build_web_zip.py`로 만들고, 릴리스를 게시하면 `.github/workflows/release-web-zip.yml`이 자동으로 만들어 붙입니다(수동 실행: Actions → 웹·앱 업로드 파일 붙이기 → 태그 입력). zip 맨 위에 `yangseonghwa/` 폴더 하나가 있어야 claude.ai가 스킬로 인식합니다.
 
 웹·앱 환경 차이와 대응:
@@ -122,6 +125,7 @@ tests/fixtures/                   시험용 가상 예시(스킬 zip에는 안 �
 tools/build_web_zip.py            웹·앱 업로드용 스킬 zip 만들기
 web/ChatGPT_프로젝트_지침.txt      ChatGPT 프로젝트 지침에 붙여 넣을 글
 .github/workflows/release-web-zip.yml  릴리스에 업로드 파일 붙이기
+docs/images/                      README 화면 캡처(2026.12 claude.ai·ChatGPT PC 웹)
 README.md                         건축사사무소용 사용 매뉴얼
 PROJECT.md                        이 문서
 CHANGELOG.md                      변경 내역
