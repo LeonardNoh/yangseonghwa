@@ -62,4 +62,13 @@ if python3 -c 'import docx' 2>/dev/null; then
 else
   echo "skip 계약서 작성 (python-docx 없음)"
 fi
+# 상담카드
+test -s "$S/templates/상담카드.pdf"
+if python3 -c 'import reportlab' 2>/dev/null; then
+  python3 "$S/scripts/상담카드.py" "$T/카드.pdf" --사건기록 "$P" > "$T/카드.json"
+  test -s "$T/카드.pdf"
+  ok "상담카드 작성 ($(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["글꼴"])' "$T/카드.json"))"
+else
+  echo "skip 상담카드 작성 (reportlab 없음)"
+fi
 echo "모두 통과"

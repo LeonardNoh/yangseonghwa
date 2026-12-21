@@ -39,7 +39,7 @@ OpenAI 문서에 따르면 ChatGPT 데스크톱 앱은 Codex와 같은 플러그
 계약서 작성 스크립트는 Python 3와 `python-docx`가 필요합니다.
 
 ```
-pip install python-docx
+pip install python-docx reportlab
 ```
 
 ## 쓰는 법
@@ -54,11 +54,12 @@ pip install python-docx
 
 v0.1.0은 11단계 전부에 단계별 진행 안내와 서류 문안(질문지, 안내 문자, 현장조사서 체크리스트, 세움터 입력 순서, 보완 회신서, 대장 확인표, 완료보고서)을 담았습니다. 전용 스크립트는 세 가지입니다.
 
+- `상담카드.py`: 첫 상담 때 출력해 쓰는 A4 2쪽 질문지(PDF). 빈 카드는 [`templates/상담카드.pdf`](plugins/teukgeon/skills/case-work/templates/상담카드.pdf)로 바로 출력할 수 있고, 사건기록이 있으면 아는 값을 미리 채웁니다
 - `사건현황.py`: 지금 단계, 할 일, 빠진 값, 법정 기한(신고 마감·심의 30일·사용승인 30일·조건부 1년·과태료 납부기한), 단계별 점검, 현장사진 목록
 - `가능여부검토.py`: 3단계 판정 트리, 동별 면적 판정, 예상 과태료, 검토서
 - `계약서작성.py`: 4단계 용역계약서(.docx)
 
-`계약서작성.py`만 `python-docx`가 필요하고, 나머지는 Python 표준 라이브러리만 씁니다. 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+`계약서작성.py`는 `python-docx`, `상담카드.py`는 `reportlab`이 필요하고, 나머지는 Python 표준 라이브러리만 씁니다. 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ## 구성
 
@@ -77,10 +78,11 @@ plugins/teukgeon/
     references/계약단계.md         4단계 계약 진행 순서
     references/현장조사접수단계.md 5·6단계 별지2 체크리스트, 세움터 입력 순서, 제출 전 점검
     references/심의승인종료단계.md 7~11단계 보완 회신, 사용승인 신청, 과태료, 대장 확인, 완료보고
+    scripts/상담카드.py            첫 상담카드 PDF (빈 카드 / 미리 채움)
     scripts/사건현황.py            단계·할 일·기한·점검·사진 목록
     scripts/가능여부검토.py        가능여부 판정·면적·과태료 계산, 검토서(.md)
     scripts/계약서작성.py          용역계약서(.docx) 작성기
-    templates/                    사건기록·사무소정보 빈 양식
+    templates/                    사건기록·사무소정보 빈 양식, 출력용 빈 상담카드(상담카드.pdf)
     examples/                     검토 예시, 9단계까지 채운 진행 예시
 tests/smoke.sh                    예시로 스크립트 전부 실행
 ```
