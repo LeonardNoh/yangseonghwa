@@ -12,42 +12,63 @@
 
 Claude나 ChatGPT를 **웹(브라우저)이나 휴대폰·PC 앱**에서 쓰시면 됩니다. 프로그램 설치나 명령어 입력은 필요 없습니다.
 
-### 1-1. 도우미 파일 받기
+### 1-1. Claude 준비: 파일 생성 켜기
 
-**[⬇ 도우미 파일 받기 (yangseonghwa.zip)](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip)**
+무료 요금제를 포함해 모든 요금제에서 됩니다. 처음 등록은 **웹(claude.ai)이나 PC 앱**에서 합니다.
 
-누르면 늘 최신 버전이 내려받아집니다. 압축은 풀지 마세요. zip 그대로 올립니다. (예전 버전은 [릴리스 페이지](https://github.com/LeonardNoh/yangseonghwa/releases)에 있습니다.)
-
-### 1-2. Claude에 올리기 (추천)
-
-무료 요금제를 포함해 모든 요금제에서 됩니다. 올리는 것은 **웹(claude.ai)이나 PC 앱**에서 합니다.
-
-1. 왼쪽 아래 ① 이름을 누르고 ② **설정**에 들어가, **기능(Capabilities)**에서 **"코드 실행 및 파일 생성"**(새 화면에서는 "파일 만들기·편집")을 켭니다.
+1. 왼쪽 아래 ① 이름을 누르고 ② **설정**에 들어갑니다.
 
    <img src="docs/images/claude-02-settings-menu.png" alt="왼쪽 아래 이름을 누르고 설정을 고르는 화면" width="720">
 
-2. 왼쪽 메뉴 ① **플러그인**을 누르고, 오른쪽 위 ② **추가**를 누릅니다.
+2. ① **기능**에서 ② **파일 생성 및 편집**을 켭니다. 도우미가 서류를 만들고 계산할 때 이 기능을 씁니다.
 
-   <img src="docs/images/claude-03-plugins-add.png" alt="플러그인 화면에서 추가 버튼" width="720">
+   <img src="docs/images/claude-01b-capabilities.png" alt="설정의 기능 메뉴와 파일 생성 및 편집 켜기" width="720">
 
-3. 펼쳐진 메뉴에서 **플러그인 업로드**를 누르고 받은 `yangseonghwa.zip`을 고릅니다.
+> 회사(Team·Enterprise) 계정은 관리자가 이 기능을 막아 두었을 수 있습니다. 메뉴가 안 보이면 관리자에게 물어보세요.
+
+### 1-2. Claude에 도우미 추가하기 (추천: GitHub 주소로)
+
+GitHub 주소로 추가해 두면 **새 버전이 나올 때 저절로 최신으로 바뀝니다.** 파일을 내려받을 필요도 없습니다.
+
+1. 왼쪽 메뉴 **플러그인**에서 오른쪽 위 ① **추가**를 누르고 ② **마켓플레이스 추가**를 고릅니다.
+
+   <img src="docs/images/claude-04b-add-marketplace.png" alt="플러그인 화면의 추가 메뉴에서 마켓플레이스 추가" width="720">
+
+2. ① **저장소에서 추가**를 고릅니다.
+
+   <img src="docs/images/claude-04b-add-marketplace-repo.png" alt="마켓플레이스 추가 창의 저장소에서 추가" width="720">
+
+3. 입력칸에 ① `LeonardNoh/yangseonghwa`(또는 `https://github.com/LeonardNoh/yangseonghwa`)를 넣고, 아래 ② **"…" 사용**을 누릅니다.
+
+   <img src="docs/images/claude-04c-marketplace-url.png" alt="저장소 주소 입력과 사용 선택" width="720">
+
+4. ① 주소가 맞는지 보고, ② **자동으로 동기화**를 켠 채로 ③ **동기화**를 누릅니다.
+
+   <img src="docs/images/claude-04d-marketplace-sync.png" alt="자동으로 동기화를 켜고 동기화 누르기" width="720">
+
+5. 동기화가 끝나면 플러그인 목록에 **특정건축물정리법 프로젝트 처리**(`yangseonghwa`)가 나타납니다. 설치되어 켜져 있는지 확인하면 끝입니다.
+
+> 예전 버전(v0.1.0)이나 미리보기에서 `case-work` 또는 `teukgeon`이라는 이름으로 올리신 적이 있으면, 그것은 끄거나 지우고 새 `yangseonghwa`만 켜 두세요. 둘 다 켜져 있으면 어느 쪽이 쓰일지 정해지지 않습니다.
+
+한 번 추가하면 같은 계정의 휴대폰 앱에서도 씁니다.
+
+#### 다른 방법: zip 파일로 올리기
+
+GitHub 주소로 추가가 안 되면 파일을 받아 올립니다. 이 방법은 새 버전이 나올 때마다 다시 올려야 합니다.
+
+1. **[⬇ 도우미 파일 받기 (yangseonghwa.zip)]({L})**를 누릅니다. 늘 최신 버전이 받아집니다. 압축은 풀지 말고 그대로 둡니다. (예전 버전은 [릴리스 페이지](https://github.com/LeonardNoh/yangseonghwa/releases)에 있습니다.)
+2. 왼쪽 메뉴 **플러그인** → 오른쪽 위 **추가** → **플러그인 업로드**를 누르고 받은 zip을 고릅니다.
 
    <img src="docs/images/claude-04a-upload-plugin.png" alt="추가 메뉴의 플러그인 업로드" width="720">
 
    - 화면에 "플러그인" 대신 "Customize"가 보이면 **Customize → Skills → + → 스킬 만들기 → 스킬 올리기(Upload a skill)**로 올립니다.
-4. 플러그인 목록에 `yangseonghwa`가 보이고 켜져 있으면 끝입니다.
-
-> v0.1.0 또는 v0.1.1 미리보기에서 `case-work`라는 이름으로 올리신 적이 있으면, 그 스킬은 끄거나 지우고 새 `yangseonghwa`만 켜 두세요. 둘 다 켜져 있으면 어느 쪽이 쓰일지 정해지지 않습니다.
-
-한 번 올리면 같은 계정의 휴대폰 앱에서도 씁니다. 새 버전이 나오면 같은 방법으로 새 zip을 올립니다.
-
-> 회사(Team·Enterprise) 계정은 관리자가 코드 실행을 막아 두었을 수 있습니다. 메뉴가 안 보이면 관리자에게 물어보세요.
+3. 플러그인 목록에 `yangseonghwa`가 보이고 켜져 있으면 끝입니다.
 
 ### 1-3. ChatGPT에 올리기
 
 - **회사 계정(Business·Enterprise·Edu)**: 왼쪽 **플러그인(Plugins) → 스킬(Skills) → 만들기(Create) → 내 컴퓨터에서 올리기**로 같은 zip을 올립니다. 워크스페이스 관리자가 스킬을 켜 두어야 합니다. 대화할 때 **Thinking(생각하기) 모델**을 고르세요. 빠른 모델은 도우미의 계산 프로그램을 돌리지 못할 수 있습니다.
 - **개인 계정(Plus·Pro 등)**: 2026년 12월 기준 개인 계정은 스킬을 올릴 수 없습니다. 대신 ChatGPT의 **프로젝트 기능**으로 도우미 전용 공간을 하나 만들어 씁니다.
-  1. ChatGPT 왼쪽 "프로젝트" 제목 옆 **+**(마우스를 올리면 보임)를 눌러 새 프로젝트를 만듭니다. 이름은 예를 들어 "특정건축물 도우미"로 하고 **프로젝트 만들기**를 누릅니다. 만든 뒤 그 프로젝트 파일에 받은 `yangseonghwa.zip`을 올립니다.
+  1. ChatGPT 왼쪽 "프로젝트" 제목 옆 **+**(마우스를 올리면 보임)를 눌러 새 프로젝트를 만듭니다. 이름은 예를 들어 "특정건축물 도우미"로 하고 **프로젝트 만들기**를 누릅니다. 만든 뒤 그 프로젝트 파일에 [도우미 파일](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip)(`yangseonghwa.zip`)을 받아 올립니다.
 
      <img src="docs/images/chatgpt-01-project-plus.png" alt="ChatGPT 왼쪽 프로젝트 옆 + 버튼" width="720">
 
@@ -232,7 +253,7 @@ Claude 왼쪽 메뉴의 **프로젝트** 기능에 건축주 한 건마다 하�
 근거 조문을 함께 보여 주니 원문과 비교해 보세요. 법령 정리는 2026년 12월 21일 기준입니다. 이상한 점은 "이 판단 근거가 뭐야?"라고 물으면 설명합니다.
 
 **Q. 새 버전이 나왔다는데 어떻게 받나요?**
-1-1의 [도우미 파일 받기](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip) 링크를 다시 눌러 새 zip을 받아 1-2(또는 1-3)와 같은 방법으로 다시 올립니다. 이미 받은 프로젝트 파일은 그대로 씁니다. 바뀐 내용은 [변경 내역](CHANGELOG.md)에 있습니다.
+GitHub 주소로 추가하셨다면(1-2) 저절로 최신으로 바뀝니다. zip으로 올리셨다면 [도우미 파일 받기](https://github.com/LeonardNoh/yangseonghwa/releases/latest/download/yangseonghwa.zip) 링크로 새 zip을 받아 같은 방법으로 다시 올립니다. 이미 받은 프로젝트 파일은 그대로 씁니다. 바뀐 내용은 [변경 내역](CHANGELOG.md)에 있습니다.
 
 **Q. 예전 버전에서 받은 `사건_….zip`도 쓸 수 있나요?**
 네. 그대로 올리면 도우미가 새 이름(`프로젝트_….zip`)으로 바꿔 이어서 작업합니다.
@@ -240,8 +261,8 @@ Claude 왼쪽 메뉴의 **프로젝트** 기능에 건축주 한 건마다 하�
 **Q. 프로젝트 파일을 잃어버렸어요.**
 그 프로젝트를 하던 대화가 남아 있다면, 그 대화에서 마지막으로 받은 파일을 다시 내려받을 수 있습니다. 대화도 없다면 상담카드·검토서 내용을 불러 주며 새로 시작하세요.
 
-**Q. 도우미가 "코드 실행"이 꺼져 있다고 해요.**
-1-2의 1번처럼 설정에서 코드 실행을 켜고 새 대화를 여세요.
+**Q. 도우미가 "코드 실행"이나 "파일 생성"이 꺼져 있다고 해요.**
+1-1처럼 설정 → 기능에서 **파일 생성 및 편집**을 켜고 새 대화를 여세요.
 
 **Q. 휴대폰으로만 써도 되나요?**
 됩니다. 도우미를 처음 올리는 것만 웹이나 PC 앱에서 하고, 그 뒤로는 휴대폰 앱에서 프로젝트 파일을 올리고 받으면 됩니다. 휴대폰에서는 받은 zip을 "파일" 앱(아이폰)이나 "내 파일"(안드로이드)에 저장해 두세요.
