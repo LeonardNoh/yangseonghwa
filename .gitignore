@@ -4,8 +4,11 @@
 사무소정보*.json
 !**/templates/사무소정보_양식.json
 출력/
+사건_*/
 *.docx
 *.pdf
 __pycache__/
 .DS_Store
 !**/templates/상담카드.pdf
+!**/templates/서식/*.pdf
+!**/templates/계약서_빈양식.docx
