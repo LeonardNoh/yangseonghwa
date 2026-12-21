@@ -4,7 +4,7 @@
 
 ## 설치
 
-Claude Code에서:
+### Claude Code
 
 ```
 /plugin marketplace add LeonardNoh/yangseonghwa
@@ -13,7 +13,28 @@ Claude Code에서:
 
 터미널에서는 `claude plugin marketplace add LeonardNoh/yangseonghwa` 다음 `claude plugin install teukgeon@yangseonghwa`.
 
-비공개 저장소라면 설치하는 컴퓨터에 이 저장소를 읽을 수 있는 GitHub 인증(`gh auth login` 또는 git 자격 증명)이 있어야 합니다.
+### OpenAI Codex (CLI)
+
+```
+codex plugin marketplace add LeonardNoh/yangseonghwa
+codex plugin add teukgeon@yangseonghwa
+```
+
+Codex에서는 `$`를 입력해 case-work 스킬을 고르거나, 특정건축물 사건 이야기를 하면 스킬이 쓰입니다.
+
+### ChatGPT 데스크톱 앱
+
+OpenAI 문서에 따르면 ChatGPT 데스크톱 앱은 Codex와 같은 플러그인 마켓플레이스를 읽습니다. 위 Codex 명령으로 마켓플레이스를 추가한 뒤 앱을 다시 시작하고, Plugins Directory에서 `yangseonghwa`를 골라 `teukgeon`을 설치합니다. 채팅에서 `@`를 입력해 스킬을 고를 수 있습니다. (이 경로는 문서로만 확인했고 직접 시험하지는 않았습니다.)
+
+### ChatGPT 웹·모바일
+
+일반 계정에서 웹이나 모바일로 GitHub 플러그인을 바로 설치하는 방법은 확인되지 않았습니다. 기업(Enterprise) 관리자는 Admin > Plugins에서 GitHub 저장소를 가져올 수 있다고 문서에 나와 있습니다.
+
+### 수동 설치 (Codex 등 Agent Skills 표준 도구)
+
+`plugins/teukgeon/skills/case-work` 폴더를 통째로 `~/.agents/skills/case-work`(내 컴퓨터 전체) 또는 작업 폴더의 `.agents/skills/case-work`에 복사합니다.
+
+### 공통 준비
 
 계약서 작성 스크립트는 Python 3와 `python-docx`가 필요합니다.
 
@@ -23,7 +44,7 @@ pip install python-docx
 
 ## 쓰는 법
 
-설치 후 특정건축물 사건 이야기를 하면 스킬이 자동으로 쓰입니다. 직접 부르려면 `/teukgeon:case-work`를 입력합니다.
+설치 후 특정건축물 사건 이야기를 하면 스킬이 자동으로 쓰입니다. 직접 부르려면 Claude Code에서는 `/teukgeon:case-work`, Codex에서는 `$`를 입력해 case-work를 고릅니다.
 
 사건 기록(`사건기록.json`)과 사무소 정보(`사무소정보.json`)는 작업 폴더에 저장되며, 이 저장소에는 올라가지 않습니다.
 
@@ -36,9 +57,11 @@ pip install python-docx
 ## 구성
 
 ```
-.claude-plugin/marketplace.json
+.claude-plugin/marketplace.json   Claude Code용 마켓플레이스
+.agents/plugins/marketplace.json  Codex·ChatGPT용 마켓플레이스
 plugins/teukgeon/
-  .claude-plugin/plugin.json
+  .claude-plugin/plugin.json      Claude Code용 정보
+  plugin.json                     Codex·ChatGPT용 정보
   skills/case-work/
     SKILL.md                     단계 판별과 공통 원칙
     references/법령_핵심정리.md    법률·시행령·가이드·세움터 매뉴얼 요약 (2026.12.21 기준)

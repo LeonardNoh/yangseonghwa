@@ -1,0 +1,12 @@
+{
+  "name": "yangseonghwa",
+  "interface": { "displayName": "특정건축물 양성화 업무" },
+  "plugins": [
+    {
+      "name": "teukgeon",
+      "source": { "source": "local", "path": "./plugins/teukgeon" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
