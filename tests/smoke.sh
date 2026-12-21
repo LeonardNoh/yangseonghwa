@@ -54,6 +54,28 @@ python3 "$S/scripts/프로젝트현황.py" "$T/진행_복사.json" --단계 10 -
 python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["단계"]=="10 사용승인"' "$T/진행_복사.json"
 ok "프로젝트현황 진행 예시"
 
+# 지역별 조례 확인
+python3 "$S/scripts/조례확인.py" 영등포 --today 2026-12-21 | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["지자체"]=="서울특별시 영등포구" and r["단독주택_상한"]==165 and "구청" in r["구청확인"], r'
+python3 "$S/scripts/조례확인.py" 금산군 | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["상태"]=="조례 있음·내용 미확인", r'
+python3 "$S/scripts/조례확인.py" "부산 해운대구" | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["상태"]=="목록에 없음" and r["단독주택_상한"]==165, r'
+python3 "$S/scripts/조례확인.py" --목록 > /dev/null
+# 단독 300㎡: 괴산군(330) 통과, 금산군(미확인) 확인 필요, 영등포구(165) 불가 → 조례확인 기록으로 330이면 통과
+python3 - "$ROOT/tests/fixtures/검토예시.json" "$T" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+d["검토"]["동"] = [{"동명칭": "주건축물", "종류": "단독", "층별": [{"층": "1", "용도": "단독", "주거": True, "적법면적": 200, "위반면적": 100}]}]
+for 이름, 지자체 in (("괴산", "충청북도 괴산군"), ("금산", "충청남도 금산군"), ("영등포", "서울특별시 영등포구")):
+    d["검토"]["지자체"] = 지자체
+    json.dump(d, open(f"{sys.argv[2]}/단독_{이름}.json", "w", encoding="utf-8"), ensure_ascii=False)
+PY
+규모() { python3 "$S/scripts/가능여부검토.py" "$1" --today 2026-12-21 | python3 -c 'import json,sys; r=json.load(sys.stdin); print([h["결과"] for h in r["항목"] if h["항목"].startswith("규모")][0])'; }
+test "$(규모 "$T/단독_괴산.json")" = "통과"
+test "$(규모 "$T/단독_금산.json")" = "확인필요"
+test "$(규모 "$T/단독_영등포.json")" = "불가"
+python3 "$S/scripts/조례확인.py" --기록 "$T/단독_영등포.json" --상한 330 --근거 "시험" --출처 "시험" --write > /dev/null
+test "$(규모 "$T/단독_영등포.json")" = "통과"
+ok "지역별 조례 확인"
+
 # 4단계 계약서
 if python3 -c 'import docx' 2>/dev/null; then
   python3 "$S/scripts/계약서작성.py" "$P" "$S/templates/사무소정보_양식.json" "$T/계약서.docx" > /dev/null

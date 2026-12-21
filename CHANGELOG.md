@@ -15,6 +15,8 @@ Claude와 ChatGPT를 웹·모바일 앱에서만 쓰는 사용자를 기본으�
 - 용어: "사건"을 "프로젝트"로 바꿈. 파일·스크립트 이름도 `프로젝트기록.json`, `프로젝트_<번호>/`, `프로젝트폴더.py`, `프로젝트현황.py`, `프로젝트묶음.py`로. v0.1.0의 `사건기록.json`·`사건번호`·`사건_<번호>.zip`도 그대로 읽어 새 이름으로 바꾼다
 - 첫 대화: 새 프로젝트 개설(Claude 프로젝트 기능에 연결하는 방법 안내)과 상담카드 출력을 먼저 권한다
 - 예시 프로젝트를 스킬에서 뺌. 시험용으로는 가상 예시(`tests/fixtures/`)만 둔다
+- 지역 조례 확인: 지자체 이름(일부)으로 단독주택 상한(부칙 제4조)·주차장 완화(법 제7조③)를 찾고, 조사 기준일과 다시 확인할 곳·웹 검색어, 구청 확인 안내를 낸다 (`scripts/조례확인.py`). 웹 검색이 되면 최신 여부를 다시 확인하고, 새로 확인한 값은 프로젝트기록 `검토.조례확인`에 남겨 가능여부검토가 먼저 쓴다
+- 조례 목록에 전국 위임 조례 11곳 추가(괴산군은 330㎡·주차장 1/2 보도 기준, 나머지는 상한 미확인). 조례는 있으나 상한을 모르는 지자체의 165~330㎡ 단독주택은 `확인필요`로 판정
 - 스킬 이름을 `case-work`에서 `yangseonghwa`로 바꿈(폴더 `plugins/yangseonghwa/skills/yangseonghwa/`). 예전에 올린 `case-work` 스킬은 끄거나 지우고 새로 올린다. Claude Code에서 직접 부르는 명령은 `/teukgeon:case-work` → `/yangseonghwa:yangseonghwa`
 - 플러그인 이름을 `teukgeon`에서 `yangseonghwa`로 바꿈(폴더 `plugins/yangseonghwa/`). Claude Code·Codex로 v0.1.0을 설치한 경우 자동 업데이트가 되지 않으므로 `teukgeon`을 지우고 `yangseonghwa@yangseonghwa`로 다시 설치한다. 호출 명령은 `/yangseonghwa:yangseonghwa`
 - 업로드 파일 이름을 저장소 이름에 맞춰 `yangseonghwa.zip`(버전 없는 이름)과 `yangseonghwa-v<버전>.zip`으로. README에 늘 최신 버전을 받는 링크
