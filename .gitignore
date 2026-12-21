@@ -12,3 +12,4 @@ __pycache__/
 !**/templates/상담카드.pdf
 !**/templates/서식/*.pdf
 !**/templates/계약서_빈양식.docx
+dist/

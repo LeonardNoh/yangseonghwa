@@ -2,6 +2,17 @@
 
 버전은 `plugins/teukgeon/.claude-plugin/plugin.json`과 `plugins/teukgeon/plugin.json`의 `version`, 그리고 같은 이름의 git 태그(`v0.1.0` 등)로 구분한다. 개발은 `release/vX.Y.Z` 브랜치에 모으고, 배포할 때 `main`에 합친 뒤 태그를 붙인다.
 
+## v0.1.1 (웹·앱 사용자 기준)
+
+Claude와 ChatGPT를 웹·모바일 앱에서만 쓰는 사용자를 기본으로 맞췄다.
+
+- 사건 zip: 사건 하나를 `사건_<사건번호>.zip` 하나로 주고받는다. 새 사건이면 zip을 건네고, 다음 대화에 그 zip을 올리면 풀어서 이어 간다 (`scripts/사건묶음.py`, `사건폴더.py --zip`, `사건폴더.py <사건.zip> --갱신`). 한국어 Windows에서 만든 zip의 한글 이름도 되살린다
+- 사무소 정보를 사건 폴더에 복사해 사건 zip만으로 다음 대화에서도 쓴다
+- 한글 글꼴: 나눔고딕(SIL OFL 1.1)을 스킬에 넣어 상담카드 PDF 한글이 어떤 환경에서도 깨지지 않는다
+- SKILL.md: 웹·앱 환경을 기본으로 가정하고 파일 주고받기, 패키지 설치 시도와 대안, 명령어를 사용자에게 보이지 않기를 지시
+- 웹·앱 업로드용 스킬 zip(`case-work-v<버전>.zip`)과 ChatGPT 프로젝트 지침을 만드는 `tools/build_web_zip.py`, 릴리스에 자동으로 붙이는 GitHub Actions
+- README를 Claude 웹·앱 사용자 기준 설명서로 다시 씀
+
 ## v0.1.0 (첫 배포)
 
 11단계 전체를 최소 기능으로 지원한다.

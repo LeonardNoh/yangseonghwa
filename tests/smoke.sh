@@ -87,4 +87,41 @@ python3 "$S/scripts/사건폴더.py" "$T/작업/사건_시험-002" --갱신 > /d
 grep -q 손메모 "$T/작업/사건_시험-002/01_상담/상담메모.md"
 grep -q "옥탑" "$T/작업/사건_시험-002/04_현장조사/현장조사_의견작성표.md"
 ok "사건 폴더 개설·갱신"
+
+# 웹·앱: 사건 zip 만들기 → 다른 작업 공간에서 풀어 갱신 → 새 zip
+python3 "$S/scripts/사건폴더.py" "$T/웹" --사건번호 웹-001 --주소 "시험시 시험동 2" \
+  --사무소정보 "$S/templates/사무소정보_양식.json" --zip > "$T/웹.json"
+Z="$T/웹/사건_웹-001.zip"
+test -s "$Z"
+python3 - "$Z" <<'PY'
+import sys, zipfile
+n = zipfile.ZipFile(sys.argv[1]).namelist()
+assert all(x.startswith("사건_웹-001/") for x in n), n[:3]
+for f in ("사건기록.json", "사무소정보.json", "01_상담/상담카드.pdf", "04_현장조사/사진/"):
+    assert f"사건_웹-001/{f}" in n, f
+PY
+mkdir "$T/다음대화" && cp "$Z" "$T/다음대화/"
+python3 "$S/scripts/사건폴더.py" "$T/다음대화/사건_웹-001.zip" --갱신 --zip > "$T/웹2.json"
+python3 -c 'import json,sys,os; r=json.load(open(sys.argv[1])); assert os.path.exists(r["zip"]) and r["사건폴더"].endswith("사건_웹-001"), r' "$T/웹2.json"
+python3 "$S/scripts/사건묶음.py" 풀기 "$T/다음대화/사건_웹-001.zip" "$T/풀기" > /dev/null
+test -s "$T/풀기/사건_웹-001/사건기록.json"
+ok "사건 zip 주고받기"
+
+# 내장 한글 글꼴
+test -s "$S/templates/글꼴/NanumGothic-Regular.ttf"
+if python3 -c 'import reportlab' 2>/dev/null; then
+  python3 "$S/scripts/상담카드.py" "$T/카드2.pdf" | grep -q NanumGothic-Regular.ttf
+  ok "상담카드 내장 글꼴"
+fi
+
+# 웹·앱 업로드용 zip
+python3 "$ROOT/tools/build_web_zip.py" "$T/dist" > "$T/dist.json"
+python3 - "$T/dist.json" <<'PY'
+import json, sys, zipfile
+r = json.load(open(sys.argv[1]))
+n = zipfile.ZipFile(r["zip"]).namelist()
+assert "case-work/SKILL.md" in n and all(x.startswith("case-work/") for x in n), n[:3]
+assert not any("__pycache__" in x for x in n)
+PY
+ok "웹·앱 업로드 zip"
 echo "모두 통과"

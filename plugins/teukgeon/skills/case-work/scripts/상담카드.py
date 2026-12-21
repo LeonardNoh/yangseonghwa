@@ -8,7 +8,7 @@
   옵션: --font <글꼴 .ttf/.ttc 경로> [--font-bold <굵은 글꼴 경로>]
 
 - reportlab이 필요하다: pip install reportlab
-- 한글 글꼴은 맑은 고딕(Windows), Apple SD 고딕 Neo(macOS), 나눔고딕·Pretendard(.ttf)를 차례로 찾아 PDF에 넣는다.
+- 한글 글꼴은 스킬에 넣은 나눔고딕(templates/글꼴/)을 먼저 쓰고, 없으면 맑은 고딕(Windows), Apple SD 고딕 Neo(macOS), 나눔고딕·Pretendard(.ttf)를 차례로 찾아 PDF에 넣는다.
   없으면 PDF 보기 프로그램의 한글 글꼴을 쓰는 방식(HYGothic)으로 만든다.
 - 질문 순서는 사건기록의 `검토` 항목과 references/연락상담단계.md의 첫 질문 목록을 따른다.
   카드를 채운 뒤에는 그 값을 사건기록에 옮겨 적고 가능여부검토.py를 돌린다.
@@ -42,7 +42,10 @@ W, H = A4
 채움색 = colors.HexColor("#0b4fa8")
 
 # ------------------------------------------------------------------ 글꼴
+# 스킬에 넣은 나눔고딕(SIL OFL 1.1)을 먼저 쓴다. 웹·앱의 작업 공간에는 한글 글꼴이 없는 경우가 많다.
+_내장 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates", "글꼴")
 후보 = [
+    (os.path.join(_내장, "NanumGothic-Regular.ttf"), os.path.join(_내장, "NanumGothic-Bold.ttf"), 0),
     ("C:/Windows/Fonts/malgun.ttf", "C:/Windows/Fonts/malgunbd.ttf", 0),
     ("/System/Library/Fonts/AppleSDGothicNeo.ttc", "/System/Library/Fonts/AppleSDGothicNeo.ttc", 0),
     ("/Library/Fonts/NanumGothic.ttf", "/Library/Fonts/NanumGothicBold.ttf", 0),

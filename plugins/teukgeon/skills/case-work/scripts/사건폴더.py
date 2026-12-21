@@ -5,6 +5,8 @@
   python3 사건폴더.py <상위폴더> --사건번호 영등포-002 [--주소 "서울특별시 영등포구 ○○동 1-2"]
                      [--사무소정보 사무소정보.json] [--사건기록 이미있는_사건기록.json]
   python3 사건폴더.py <사건폴더> --갱신        # 사건기록.json 값으로 자동 생성 문서를 다시 만듦
+  python3 사건폴더.py <사건.zip> --갱신 --zip  # 웹·앱: 받은 사건 zip을 풀어 갱신하고 새 zip으로 묶음
+  --zip [출력.zip]  만든 사건 폴더를 사건_<사건번호>.zip으로도 묶는다(사건묶음.py 묶기와 같음)
 
 만드는 것 (사건_<사건번호>/):
   README.md                 폴더 안내, 신고 서류 일체 체크리스트(현재 상태 표시)
@@ -20,6 +22,7 @@
 
 - `--갱신`은 "자동 생성" 표시가 있는 .md와 상담카드.pdf만 다시 쓴다. 사건기록.json과 사용자가 넣은 파일은 건드리지 않는다.
 - 상담카드 미리 채움은 reportlab이 있을 때만. 없으면 빈 상담카드를 복사한다.
+- `--사무소정보`를 주면 사건 폴더에 사무소정보.json으로 복사해 둔다(웹·앱에서는 사건 zip만 있으면 다음 대화에서도 쓸 수 있게).
 - 사건 폴더에는 개인정보가 있으므로 저장소 안에 만들지 않는다(.gitignore에 `사건_*/`).
 
 근거: 「특정건축물 정리에 관한 특별조치법」 제4조·제6조, 시행령 제5조·제6조, 별지 제1호·제2호서식, 업무처리 가이드.
@@ -452,8 +455,22 @@ def main(argv=None):
     p.add_argument("--주소", help="대지위치(지번)")
     p.add_argument("--사무소정보", help="사무소정보.json")
     p.add_argument("--사건기록", help="이미 있는 사건기록.json을 가져와 씀")
-    p.add_argument("--갱신", action="store_true", help="사건 폴더의 자동 생성 문서를 다시 만듦")
+    p.add_argument("--갱신", action="store_true", help="사건 폴더(또는 사건 zip)의 자동 생성 문서를 다시 만듦")
+    p.add_argument("--zip", nargs="?", const="", default=None, metavar="출력.zip",
+                   help="사건 폴더를 zip으로도 묶음(웹·앱에서 내려받을 파일). 경로를 안 주면 폴더 옆 사건_<사건번호>.zip")
     a = p.parse_args(argv)
+    묶음 = 모듈("사건묶음")
+
+    def 마무리(폴더, 결과):
+        if 사무소 and not os.path.exists(os.path.join(폴더, "사무소정보.json")):
+            with open(os.path.join(폴더, "사무소정보.json"), "w", encoding="utf-8") as f:
+                json.dump(사무소, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            결과["사무소정보"] = "사건 폴더에 복사"
+        if a.zip is not None:
+            결과["zip"] = 묶음.묶기(폴더, a.zip or None)["zip"]
+        json.dump(결과, sys.stdout, ensure_ascii=False, indent=2)
+        print()
 
     사무소 = {}
     if a.사무소정보:
@@ -462,6 +479,8 @@ def main(argv=None):
 
     if a.갱신:
         폴더 = os.path.abspath(a.폴더)
+        if 폴더.lower().endswith(".zip") and os.path.isfile(폴더):
+            폴더 = 묶음.풀기(폴더)
         기록 = os.path.join(폴더, "사건기록.json")
         if not os.path.exists(기록):
             p.error(f"사건기록.json이 없습니다: {기록}")
@@ -476,8 +495,7 @@ def main(argv=None):
         for d in 하위폴더:
             os.makedirs(os.path.join(폴더, d), exist_ok=True)
         결과 = 문서_만들기(폴더, 사건, 사무소)
-        json.dump({"사건폴더": 폴더, "갱신": 결과}, sys.stdout, ensure_ascii=False, indent=2)
-        print()
+        마무리(폴더, {"사건폴더": 폴더, "갱신": 결과})
         return
 
     if a.사건기록:
@@ -513,8 +531,7 @@ def main(argv=None):
             f.write("\n")
         상태 = "사건기록 작성"
     결과 = 문서_만들기(폴더, 사건, 사무소)
-    json.dump({"사건폴더": 폴더, "사건기록": 상태, "파일": 결과}, sys.stdout, ensure_ascii=False, indent=2)
-    print()
+    마무리(폴더, {"사건폴더": 폴더, "사건기록": 상태, "파일": 결과})
 
 
 if __name__ == "__main__":
