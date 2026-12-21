@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "teukgeon",
+  "name": "yangseonghwa",
   "version": "0.1.1",
   "description": "특정건축물정리법(2026.12.17~2028.6.16) 프로젝트를 상담부터 업무종료까지 돕는 건축사사무소용 스킬"
 }

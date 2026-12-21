@@ -22,12 +22,12 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, "plugins", "teukgeon", "skills", "yangseonghwa")
+SKILL = os.path.join(ROOT, "plugins", "yangseonghwa", "skills", "yangseonghwa")
 건너뜀 = {"__pycache__", ".DS_Store", "Thumbs.db"}
 
 
 def 버전():
-    with open(os.path.join(ROOT, "plugins", "teukgeon", ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "plugins", "yangseonghwa", ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
         return json.load(f)["version"]
 
 

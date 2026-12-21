@@ -4,8 +4,8 @@
   "owner": { "name": "LeonardNoh", "url": "https://github.com/LeonardNoh" },
   "plugins": [
     {
-      "name": "teukgeon",
-      "source": "./plugins/teukgeon",
+      "name": "yangseonghwa",
+      "source": "./plugins/yangseonghwa",
       "description": "특정건축물정리법 프로젝트를 상담부터 업무종료까지 돕는 건축사사무소용 스킬"
     }
   ]

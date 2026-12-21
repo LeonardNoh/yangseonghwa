@@ -1,6 +1,6 @@
 # 변경 내역
 
-버전은 `plugins/teukgeon/.claude-plugin/plugin.json`과 `plugins/teukgeon/plugin.json`의 `version`, 그리고 같은 이름의 git 태그(`v0.1.0` 등)로 구분한다. 개발은 `release/vX.Y.Z` 브랜치에 모으고, 배포할 때 `main`에 합친 뒤 태그를 붙인다.
+버전은 `plugins/yangseonghwa/.claude-plugin/plugin.json`과 `plugins/yangseonghwa/plugin.json`의 `version`, 그리고 같은 이름의 git 태그(`v0.1.0` 등)로 구분한다. 개발은 `release/vX.Y.Z` 브랜치에 모으고, 배포할 때 `main`에 합친 뒤 태그를 붙인다.
 
 ## v0.1.1 (웹·앱 사용자 기준)
 
@@ -15,7 +15,8 @@ Claude와 ChatGPT를 웹·모바일 앱에서만 쓰는 사용자를 기본으�
 - 용어: "사건"을 "프로젝트"로 바꿈. 파일·스크립트 이름도 `프로젝트기록.json`, `프로젝트_<번호>/`, `프로젝트폴더.py`, `프로젝트현황.py`, `프로젝트묶음.py`로. v0.1.0의 `사건기록.json`·`사건번호`·`사건_<번호>.zip`도 그대로 읽어 새 이름으로 바꾼다
 - 첫 대화: 새 프로젝트 개설(Claude 프로젝트 기능에 연결하는 방법 안내)과 상담카드 출력을 먼저 권한다
 - 예시 프로젝트를 스킬에서 뺌. 시험용으로는 가상 예시(`tests/fixtures/`)만 둔다
-- 스킬 이름을 `case-work`에서 `yangseonghwa`로 바꿈(폴더 `plugins/teukgeon/skills/yangseonghwa/`). 예전에 올린 `case-work` 스킬은 끄거나 지우고 새로 올린다. Claude Code에서 직접 부르는 명령은 `/teukgeon:case-work` → `/teukgeon:yangseonghwa`
+- 스킬 이름을 `case-work`에서 `yangseonghwa`로 바꿈(폴더 `plugins/yangseonghwa/skills/yangseonghwa/`). 예전에 올린 `case-work` 스킬은 끄거나 지우고 새로 올린다. Claude Code에서 직접 부르는 명령은 `/teukgeon:case-work` → `/yangseonghwa:yangseonghwa`
+- 플러그인 이름을 `teukgeon`에서 `yangseonghwa`로 바꿈(폴더 `plugins/yangseonghwa/`). Claude Code·Codex로 v0.1.0을 설치한 경우 자동 업데이트가 되지 않으므로 `teukgeon`을 지우고 `yangseonghwa@yangseonghwa`로 다시 설치한다. 호출 명령은 `/yangseonghwa:yangseonghwa`
 - 업로드 파일 이름을 저장소 이름에 맞춰 `yangseonghwa.zip`(버전 없는 이름)과 `yangseonghwa-v<버전>.zip`으로. README에 늘 최신 버전을 받는 링크
 
 ## v0.1.0 (첫 배포)

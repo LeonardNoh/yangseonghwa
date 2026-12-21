@@ -3,7 +3,7 @@
 # 사용법: bash tests/smoke.sh   (계약서 작성은 python-docx가 있을 때만)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-S="$ROOT/plugins/teukgeon/skills/yangseonghwa"
+S="$ROOT/plugins/yangseonghwa/skills/yangseonghwa"
 T="$(mktemp -d)"
 trap 'rm -rf "$T"' EXIT
 
@@ -12,7 +12,7 @@ ok() { echo "ok  $*"; }
 # JSON 양식이 모두 읽히는지
 for f in "$S"/templates/*.json "$ROOT"/tests/fixtures/*.json "$S"/references/*.json \
          "$ROOT"/.claude-plugin/marketplace.json "$ROOT"/.agents/plugins/marketplace.json \
-         "$ROOT"/plugins/teukgeon/plugin.json "$ROOT"/plugins/teukgeon/.claude-plugin/plugin.json; do
+         "$ROOT"/plugins/yangseonghwa/plugin.json "$ROOT"/plugins/yangseonghwa/.claude-plugin/plugin.json; do
   python3 -c 'import json,sys; json.load(open(sys.argv[1],encoding="utf-8"))' "$f"
 done
 ok "JSON 파일"
@@ -21,8 +21,8 @@ ok "JSON 파일"
 python3 - "$ROOT" <<'PY'
 import json,sys
 r=sys.argv[1]
-a=json.load(open(f"{r}/plugins/teukgeon/plugin.json",encoding="utf-8"))["version"]
-b=json.load(open(f"{r}/plugins/teukgeon/.claude-plugin/plugin.json",encoding="utf-8"))["version"]
+a=json.load(open(f"{r}/plugins/yangseonghwa/plugin.json",encoding="utf-8"))["version"]
+b=json.load(open(f"{r}/plugins/yangseonghwa/.claude-plugin/plugin.json",encoding="utf-8"))["version"]
 assert a==b, f"버전 불일치 {a} != {b}"
 PY
 ok "plugin.json 버전 일치"
